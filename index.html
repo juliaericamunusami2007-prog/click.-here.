@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Alex Brush', cursive;
+  background: linear-gradient(#f8d7da, #f4c2c2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+}
+
+/* ========= CARD ========= */
+
+.card {
+  background: #efd3d3;
+  width: 85%;
+  max-width: 650px;
+  padding: 60px 40px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  display: none;
+  position: relative;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.card.show {
+  animation: riseFade 1.6s ease forwards;
+}
+
+@keyframes riseFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1,h2 {
+  font-family: 'Great Vibes', cursive;
+  color:#b11226;
+}
+
+h1 { font-size:60px; }
+h2 { font-size:50px; }
+
+p {
+  color:#b11226;
+  font-size:22px;
+}
+
+/* ========= BUTTON ========= */
+
+.open-btn {
+  padding: 18px 40px;
+  font-size: 22px;
+  border-radius: 40px;
+  border: none;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+/* ========= HIDDEN LETTER (BIGGER) ========= */
+
+#hiddenLetter {
+  display:none;
+  font-size:24px; /* BIGGER */
+  font-family:'Alex Brush', cursive;
+  color:#b11226;
+  margin-top:10px;
+}
+
+/* ========= BALLOON MESSAGE (PLAYFAIR) ========= */
+
+.balloon-message {
+  position: fixed;
+  top:75px;
+  max-width:200px;
+  background:#efd3d3;
+  padding:12px;
+  border-radius:10px;
+  font-size:18px;
+  color:#b11226;
+  display:none;
+
+  font-family: 'Playfair Display', serif; /* changed */
+}
+
+/* ========= LOVE COUNTER (PLAYFAIR + BIGGER) ========= */
+
+.love-counter {
+  position: fixed;
+  bottom:150px;
+  right:15px;
+  font-size:20px; /* BIGGER */
+  color:#b11226;
+  text-align:right;
+  cursor:pointer;
+  display:none;
+
+  font-family:'Playfair Display', serif; /* changed */
+}
+
+/* secret message bigger */
+.counter-secret {
+  display:none;
+  font-size:22px; /* BIGGER */
+  font-family:'Alex Brush', cursive;
+  margin-top:6px;
+}
+
+/* ========= FLOATING HEARTS ========= */
+
+.floating-heart{
+  position:absolute;
+  animation:floatUp 7s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openCard()">Open Me ❤️</button>
+
+<div class="card" id="card">
+  <h1>Happy Valentine’s Day</h1>
+  <h2>My Love</h2>
+
+  <p>To the one who holds the key to my heart 🔑❤️, my rock, my safe place 🫂, my home, my soulmate 🤍, my other half, my forever person 👫, I love you with every ounce of love that my heart holds 💘.</p>
+
+  <p>You are the sweetest soul I've ever known. Cheers to our 2nd Valentine's Day together, and here's to forevermore ahead!!! 🎉❤️</p>
+
+  <div onclick="toggleLetter()" style="cursor:pointer;font-size:30px;">💌</div>
+  <div id="hiddenLetter">I will love you till my last breath ❤️</div>
+
+  <p style="margin-top:40px;">With love, always, your girl</p>
+</div>
+
+<div class="love-counter" id="loveCounter">
+  Together for <span id="counterTime"></span> ❤️
+  <div class="counter-secret" id="counterSecret">For you, the world 💋</div>
+</div>
+
+<script>
+
+/* OPEN CARD */
+function openCard(){
+  document.querySelector(".open-btn").style.display="none";
+  document.getElementById("card").style.display="block";
+  document.getElementById("card").classList.add("show");
+  document.getElementById("loveCounter").style.display="block";
+  startFloatingHearts();
+}
+
+/* HEART ANIMATION */
+function startFloatingHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="floating-heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  },500);
+}
+
+/* LETTER TOGGLE */
+function toggleLetter(){
+  const letter=document.getElementById("hiddenLetter");
+  letter.style.display = letter.style.display==="block"?"none":"block";
+}
+
+/* TIMER */
+const startDate=new Date("2024-01-01"); // change to your date
+
+setInterval(()=>{
+  const now=new Date();
+  const diff=now-startDate;
+
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor(diff/3600000)%24;
+
+  document.getElementById("counterTime").innerHTML =
+    `${days} days ${hours} hrs`;
+},1000);
+
+/* COUNTER SECRET */
+document.getElementById("loveCounter").onclick=()=>{
+  document.getElementById("counterSecret").style.display="block";
+};
+</script>
+
+</body>
+</html>
